@@ -1,0 +1,25 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - group: slack-secrets
+
+steps:
+  - checkout: self
+    displayName: '1. Checkout Code'
+
+  - script: |
+      echo "Running validation job..."
+    displayName: '2. Run Validation Job'
+
+  - task: PowerShell@2
+    displayName: '3. Send Slack Notification'
+    inputs:
+      filePath: 'scripts/send-slack-notification.ps1'
+    env:
+      SLACK_WEBHOOK_URL: $(SLACK_WEBHOOK_URL)
